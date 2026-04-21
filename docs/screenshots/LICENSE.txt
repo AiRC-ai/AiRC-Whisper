@@ -1,0 +1,10 @@
+AiRC branding screenshots are not covered by the repository MIT license.
+
+All rights reserved for:
+
+- AiRC name and wordmarks
+- AiRC Whisper name and wordmarks
+- AiRC.ai name and wordmarks
+- logos, icons, and branded visual identity shown in these screenshots
+
+These screenshot files may be displayed as repository documentation, but no trademark or branding license is granted for reuse.

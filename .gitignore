@@ -64,3 +64,15 @@ cmake-build-debug/
 local.properties
 .log
 .exe
+
+# Local AiRC Whisper app artifacts
+/AiRC Whisper*.app/
+/Whisper Easy Run*.app/
+/AiRC-Whisper-macOS-arm64*.zip
+/Whisper-Easy-Run-macOS-arm64*.zip
+/.airc_runtime_verify*/
+/.airc_whisper_build/
+/.dist-whisper-easy-run-src/
+/.whisper_easy_app_src/
+/whisper.cpp/
+/docs/screenshots/airc-whisper-main.png

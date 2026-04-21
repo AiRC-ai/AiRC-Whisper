@@ -27,6 +27,19 @@ High-performance inference of [OpenAI's Whisper](https://github.com/openai/whisp
 - [C-style API](https://github.com/ggml-org/whisper.cpp/blob/master/include/whisper.h)
 - [Voice Activity Detection (VAD)](#voice-activity-detection-vad)
 
+## Fork Note: AiRC Whisper
+
+This fork also includes **AiRC Whisper**, a macOS desktop app layer built on top of `whisper.cpp` for Apple Silicon.
+
+- native macOS media conversion via `AVFoundation`
+- `Metal` acceleration by default on Apple Silicon
+- bundled `base.en` model plus on-demand model downloads
+- single-window UI with progress, stats, logs, and transcript preview
+
+See [README-AiRC-Whisper.md](README-AiRC-Whisper.md) for app-specific notes, screenshots, and the branding/trademark boundary.
+
+![AiRC Whisper overview](docs/screenshots/airc-whisper-overview.png)
+
 Supported platforms:
 
 - [x] Mac OS (Intel and Arm)
