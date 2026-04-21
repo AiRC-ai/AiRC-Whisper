@@ -108,8 +108,14 @@ find "$BUILD_DIR" -type l -name "lib*.dylib" | while IFS= read -r link; do
   link_name=$(basename "$link")
   link_target=$(readlink "$link")
   target_base=$(basename "$link_target")
-  if [ -f "$APP/Contents/Resources/runtime/lib/$target_base" ] && [ ! -e "$APP/Contents/Resources/runtime/lib/$link_name" ]; then
-    ln -s "$target_base" "$APP/Contents/Resources/runtime/lib/$link_name"
+  source_copy="$APP/Contents/Resources/runtime/lib/$target_base"
+  alias_copy="$APP/Contents/Resources/runtime/lib/$link_name"
+  if [ -f "$source_copy" ] && [ ! -e "$alias_copy" ]; then
+    # Ship compatibility names as real dylib files so zipped app bundles
+    # still work after Finder unzip on another Mac.
+    cp "$source_copy" "$alias_copy"
+    chmod u+w "$alias_copy" || true
+    install_name_tool -id "@rpath/$link_name" "$alias_copy" 2>/dev/null || true
   fi
 done
 
@@ -404,7 +410,8 @@ if command -v codesign >/dev/null 2>&1; then
 fi
 
 rm -f "$ZIP"
-/usr/bin/zip -qry "$ZIP" "$APP"
+xattr -cr "$APP" 2>/dev/null || true
+/usr/bin/zip -qry -X "$ZIP" "$APP"
 
 test -d "$APP"
 test -x "$BIN_OUT"
