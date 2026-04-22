@@ -160,8 +160,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let cpuOnlyCheckbox = NSButton(checkboxWithTitle: "CPU only", target: nil, action: nil)
     let keepWavCheckbox = NSButton(checkboxWithTitle: "Keep temp WAV", target: nil, action: nil)
     let advancedButton = NSButton(title: "Show Advanced", target: nil, action: nil)
-    let languageTitleLabel = makeLabel("Language", NSRect(x: 548, y: 102, width: 80, height: 16), size: 12, weight: .semibold, color: Theme.muted)
-    let threadsTitleLabel = makeLabel("Threads", NSRect(x: 712, y: 102, width: 80, height: 16), size: 12, weight: .semibold, color: Theme.muted)
+    let languageTitleLabel = makeLabel("Language", NSRect(x: 548, y: 72, width: 80, height: 16), size: 12, weight: .semibold, color: Theme.muted)
+    let threadsTitleLabel = makeLabel("Threads", NSRect(x: 712, y: 72, width: 80, height: 16), size: 12, weight: .semibold, color: Theme.muted)
     let settingsFooterLabel = makeLabel("Balanced uses the bundled base.en model and Apple Silicon Metal by default.", NSRect(x: 18, y: 14, width: 560, height: 16), size: 12, color: Theme.muted)
     let selectedHintLabel = makeLabel("Drop a file above or click Choose File", NSRect(x: 126, y: 10, width: 880, height: 22), size: 13, weight: .medium, color: Theme.soft)
 
@@ -402,11 +402,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.addSubview(languageTitleLabel)
         settings.addSubview(threadsTitleLabel)
 
-        presetPopup.frame = NSRect(x: 18, y: 42, width: 140, height: 30)
-        modelPopup.frame = NSRect(x: 172, y: 42, width: 190, height: 30)
-        downloadButton.frame = NSRect(x: 376, y: 42, width: 150, height: 30)
-        languageField.frame = NSRect(x: 548, y: 42, width: 140, height: 30)
-        threadsField.frame = NSRect(x: 712, y: 42, width: 90, height: 30)
+        presetPopup.frame = NSRect(x: 18, y: 36, width: 140, height: 30)
+        modelPopup.frame = NSRect(x: 172, y: 36, width: 190, height: 30)
+        downloadButton.frame = NSRect(x: 376, y: 36, width: 150, height: 30)
+        languageField.frame = NSRect(x: 548, y: 36, width: 140, height: 30)
+        threadsField.frame = NSRect(x: 712, y: 36, width: 90, height: 30)
         stylePopup(presetPopup)
         stylePopup(modelPopup)
         styleInput(languageField, placeholder: "en or auto")
@@ -423,12 +423,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         downloadButton.action = #selector(downloadModel)
         styleButton(downloadButton, role: .quiet)
         [presetPopup, modelPopup, downloadButton, languageField, threadsField].forEach { settings.addSubview($0) }
+        modelStatusLabel.frame = NSRect(x: 18, y: 10, width: 110, height: 18)
+        modelDescriptionLabel.frame = NSRect(x: 140, y: 10, width: 500, height: 18)
+        modelMetaLabel.frame = NSRect(x: 650, y: 10, width: 180, height: 18)
         [modelStatusLabel, modelDescriptionLabel, modelMetaLabel].forEach { settings.addSubview($0) }
 
-        translateCheckbox.frame = NSRect(x: 548, y: 14, width: 150, height: 20)
-        cpuOnlyCheckbox.frame = NSRect(x: 696, y: 14, width: 110, height: 20)
-        keepWavCheckbox.frame = NSRect(x: 804, y: 14, width: 130, height: 20)
-        advancedButton.frame = NSRect(x: 846, y: 10, width: 154, height: 28)
+        translateCheckbox.frame = NSRect(x: 18, y: 9, width: 190, height: 20)
+        cpuOnlyCheckbox.frame = NSRect(x: 216, y: 9, width: 120, height: 20)
+        keepWavCheckbox.frame = NSRect(x: 344, y: 9, width: 150, height: 20)
+        advancedButton.frame = NSRect(x: 846, y: 6, width: 154, height: 28)
         translateCheckbox.target = self
         translateCheckbox.action = #selector(advancedControlChanged)
         cpuOnlyCheckbox.target = self
@@ -552,6 +555,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         threadsField.isHidden = !show
         languageTitleLabel.isHidden = !show
         threadsTitleLabel.isHidden = !show
+        modelStatusLabel.isHidden = show
+        modelDescriptionLabel.isHidden = show
+        modelMetaLabel.isHidden = show
         translateCheckbox.isHidden = !show
         cpuOnlyCheckbox.isHidden = !show
         keepWavCheckbox.isHidden = !show
