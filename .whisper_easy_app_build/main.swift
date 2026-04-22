@@ -598,7 +598,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func appendLog(_ text: String) {
-        let attr = NSAttributedString(string: text)
+        let attr = NSAttributedString(string: text, attributes: [
+            .foregroundColor: Theme.text,
+            .font: NSFont.monospacedSystemFont(ofSize: 12, weight: .regular)
+        ])
         logView.textStorage?.append(attr)
         logView.scrollToEndOfDocument(nil)
         logView2.textStorage?.append(attr)
