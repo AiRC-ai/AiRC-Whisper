@@ -1,0 +1,52 @@
+name: Scheduled AiRC Whisper Build
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Nightly at 09:00 UTC (~2:00 AM Pacific during daylight time)
+    - cron: '0 9 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos-app:
+    name: Build macOS app bundle
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Ensure CMake is available
+        shell: bash
+        run: |
+          if ! command -v cmake >/dev/null 2>&1; then
+            brew install cmake
+          fi
+          cmake --version
+
+      - name: Rebuild AiRC Whisper
+        shell: bash
+        run: ./rebuild_airc_whisper.sh
+
+      - name: Verify build outputs
+        shell: bash
+        run: |
+          test -d "AiRC Whisper.app"
+          test -f "AiRC-Whisper-macOS-arm64.zip"
+          ls -lh "AiRC Whisper.app" "AiRC-Whisper-macOS-arm64.zip"
+
+      - name: Upload app bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: airc-whisper-app
+          path: AiRC Whisper.app
+          if-no-files-found: error
+
+      - name: Upload distributable zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: airc-whisper-macos-arm64-zip
+          path: AiRC-Whisper-macOS-arm64.zip
+          if-no-files-found: error
