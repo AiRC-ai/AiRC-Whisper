@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - master
+      - main
     tags:
       - 'v*'
     paths: ['.github/workflows/build.yml',
@@ -28,6 +28,20 @@ on:
 
   pull_request:
     types: [opened, synchronize, reopened]
+    paths:
+      - 'CMakeLists.txt'
+      - 'Makefile'
+      - 'bindings/**'
+      - 'build-xcframework.sh'
+      - 'ci/**'
+      - 'cmake/**'
+      - 'examples/**'
+      - 'ggml/**'
+      - 'grammars/**'
+      - 'include/**'
+      - 'models/**'
+      - 'src/**'
+      - 'tests/**'
   workflow_dispatch:
     inputs:
       create_release:
@@ -98,12 +112,12 @@ jobs:
             echo "Manual release requested"
             SHOULD_RELEASE="true"
             TAG_NAME="b${BUILD_NUMBER}"
-          elif [[ "${{ env.BRANCH_NAME }}" == "master" ]]; then
-            echo "Using master branch format"
+          elif [[ "${{ env.BRANCH_NAME }}" == "main" ]]; then
+            echo "Using main branch format"
             TAG_NAME="b${BUILD_NUMBER}"
             SHOULD_RELEASE="false"
           else
-            echo "Using non-master branch format"
+            echo "Using non-main branch format"
             SAFE_NAME=$(echo "${{ env.BRANCH_NAME }}" | tr '/' '-')
             TAG_NAME="${SAFE_NAME}-b${BUILD_NUMBER}-${SHORT_HASH}"
             SHOULD_RELEASE="false"
@@ -1207,7 +1221,7 @@ jobs:
           path: whispercpp.jar.zip
 
 #      - name: Publish package
-#        if: ${{ github.ref == 'refs/heads/master' }}
+#        if: ${{ github.ref == 'refs/heads/main' }}
 #        uses: gradle/gradle-build-action@v2.4.2
 #        with:
 #          arguments: publish
@@ -1303,7 +1317,7 @@ jobs:
             }
 
   coreml-base-en:
-    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/master') ||
+    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
             github.event.inputs.create_release == 'true' ||
             github.event.inputs.pre_release_tag != '' ||
             startsWith(github.ref, 'refs/tags/v') }}

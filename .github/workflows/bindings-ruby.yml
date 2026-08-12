@@ -3,9 +3,15 @@ name: Bindings Tests (Ruby)
 on:
   push:
     branches:
-      - master
+      - main
+    paths:
+      - 'bindings/ruby/**'
+      - 'include/whisper.h'
   pull_request:
     types: [opened, synchronize, reopened]
+    paths:
+      - 'bindings/ruby/**'
+      - 'include/whisper.h'
 
 jobs:
   ubuntu-22:

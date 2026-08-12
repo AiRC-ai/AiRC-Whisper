@@ -20,16 +20,32 @@ This repository is the AiRC Whisper app project. It uses the `whisper.cpp` runti
 - progress, stats, logs, and transcript preview in one window
 - export to `.txt`, `.srt`, `.vtt`, and `.json`
 
+## AiRC-Specific Work
+
+The AiRC application layer is concentrated in a small, reviewable set of files:
+
+- `.whisper_easy_app_build/main.swift` — native AppKit interface and app workflow
+- `.whisper_easy_app_build/media_convert.swift` — AVFoundation media conversion
+- `rebuild_airc_whisper.sh` — Apple Silicon app assembly and packaging
+- `whisper_easy_run.sh` — local transcription bootstrap and runner
+- `docs/screenshots/` and `scripts/render_airc_readme_assets.swift` — product presentation assets
+
+The inference engine, `ggml` implementation, cross-platform examples, and most engine tests come from upstream `whisper.cpp`. This distinction is intentional so reviewers can quickly separate the AiRC product work from the vendored foundation.
+
 ## Build The App
 
 ```bash
 ./rebuild_airc_whisper.sh
 ```
 
+On the first clean build, the script downloads the `base.en` model from an immutable upstream revision and verifies its SHA-256 before packaging it. The model binary remains ignored by Git.
+
 That rebuild script produces:
 
 - `AiRC Whisper.app`
 - `AiRC-Whisper-macOS-arm64.zip`
+
+The rebuild attempts ad-hoc signing when `codesign` is available. It does not create a Developer ID-signed or notarized release artifact.
 
 ## Quick Local Run
 
@@ -55,6 +71,8 @@ That script bootstraps the local environment, downloads the selected model if ne
   branded app screenshots used in the README
 - `scripts/render_airc_readme_assets.swift`
   helper used to render README screenshot assets
+- `scripts/fetch_airc_model.sh`
+  downloads the pinned bundled model and verifies its checksum
 
 ## Open Source Foundation
 
@@ -91,7 +109,7 @@ The exact branded app icon is expected in the ignored local path:
 
 If that private asset is not present, the rebuild still works, but the app falls back to the default macOS app icon instead of the branded one.
 
-## Notes For This Fork
+## Repository Notes
 
 - generated `.app` bundles and `.zip` files are intentionally ignored
 - local verification folders are intentionally ignored
