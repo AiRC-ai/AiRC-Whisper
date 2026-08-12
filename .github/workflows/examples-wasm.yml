@@ -2,6 +2,14 @@ name: Examples WASM
 on:
   push:
     branches: ["main"]
+    paths:
+      - '.github/workflows/examples-wasm.yml'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'examples/**'
+      - 'ggml/**'
+      - 'include/**'
+      - 'src/**'
 
   workflow_dispatch:
 
@@ -16,6 +24,9 @@ concurrency:
 
 jobs:
   deploy-wasm-github-pages:
+    # This fork does not publish the inherited WASM demo unless the repository
+    # owner explicitly enables it with an ENABLE_WASM_PAGES Actions variable.
+    if: ${{ vars.ENABLE_WASM_PAGES == 'true' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -25,7 +36,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Setup emsdk
         uses: mymindstorm/setup-emsdk@v14
@@ -88,10 +99,10 @@ jobs:
           find staging -type f | sort
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./staging
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
