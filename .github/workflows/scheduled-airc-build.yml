@@ -1,10 +1,32 @@
-name: Scheduled AiRC Whisper Build
+name: AiRC Whisper App Build
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/scheduled-airc-build.yml'
+      - '.whisper_easy_app_build/**'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'ggml/**'
+      - 'rebuild_airc_whisper.sh'
+      - 'scripts/fetch_airc_model.sh'
+      - 'src/**'
+  pull_request:
+    paths:
+      - '.github/workflows/scheduled-airc-build.yml'
+      - '.whisper_easy_app_build/**'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'ggml/**'
+      - 'rebuild_airc_whisper.sh'
+      - 'scripts/fetch_airc_model.sh'
+      - 'src/**'
   workflow_dispatch:
   schedule:
-    # Nightly at 09:00 UTC (~2:00 AM Pacific during daylight time)
-    - cron: '0 9 * * *'
+    # Weekly on Monday at 09:00 UTC (~2:00 AM Pacific during daylight time)
+    - cron: '0 9 * * 1'
 
 permissions:
   contents: read
@@ -26,6 +48,10 @@ jobs:
           fi
           cmake --version
 
+      - name: Download and verify pinned base.en model
+        shell: bash
+        run: ./scripts/fetch_airc_model.sh
+
       - name: Rebuild AiRC Whisper
         shell: bash
         run: ./rebuild_airc_whisper.sh
@@ -33,9 +59,26 @@ jobs:
       - name: Verify build outputs
         shell: bash
         run: |
+          test "$(uname -m)" = "arm64"
           test -d "AiRC Whisper.app"
           test -f "AiRC-Whisper-macOS-arm64.zip"
+          plutil -lint "AiRC Whisper.app/Contents/Info.plist"
+          codesign --verify --deep --strict --verbose=2 "AiRC Whisper.app"
+          unzip -tq "AiRC-Whisper-macOS-arm64.zip"
           ls -lh "AiRC Whisper.app" "AiRC-Whisper-macOS-arm64.zip"
+
+      - name: Smoke-test bundled transcription runtime
+        shell: bash
+        run: |
+          verification_dir="$(mktemp -d)"
+          "AiRC Whisper.app/Contents/Resources/whisper_bundled_run.sh" \
+            --input-wav samples/jfk.wav \
+            --input-original samples/jfk.wav \
+            --output "$verification_dir/jfk"
+          test -s "$verification_dir/jfk.txt"
+          test -s "$verification_dir/jfk.srt"
+          test -s "$verification_dir/jfk.vtt"
+          test -s "$verification_dir/jfk.json"
 
       - name: Upload app bundle
         uses: actions/upload-artifact@v4

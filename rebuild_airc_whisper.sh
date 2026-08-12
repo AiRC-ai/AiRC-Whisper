@@ -50,11 +50,8 @@ fi
 
 ABS_BUILD_DIR="$(cd "$BUILD_DIR" && pwd)"
 
-MODEL_SRC=""
-for p in "$SOURCE_DIR/models/ggml-base.en.bin" whisper.cpp/models/ggml-base.en.bin models/ggml-base.en.bin; do
-  if [ -f "$p" ]; then MODEL_SRC="$p"; break; fi
-done
-[ -n "$MODEL_SRC" ] || { echo "base.en model not found" >&2; exit 1; }
+MODEL_SRC="$SOURCE_DIR/models/ggml-base.en.bin"
+"$SCRIPT_DIR/scripts/fetch_airc_model.sh" "$MODEL_SRC"
 
 cp "$BUILD_DIR/bin/whisper-cli" "$APP/Contents/Resources/runtime/bin/whisper-cli"
 chmod +x "$APP/Contents/Resources/runtime/bin/whisper-cli"
