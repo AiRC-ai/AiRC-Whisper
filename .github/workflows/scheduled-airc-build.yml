@@ -9,8 +9,12 @@ on:
       - '.whisper_easy_app_build/**'
       - 'CMakeLists.txt'
       - 'cmake/**'
+      - 'examples/**'
       - 'ggml/**'
+      - 'include/**'
+      - 'models/**'
       - 'rebuild_airc_whisper.sh'
+      - 'samples/jfk.wav'
       - 'scripts/fetch_airc_model.sh'
       - 'src/**'
   pull_request:
@@ -19,8 +23,12 @@ on:
       - '.whisper_easy_app_build/**'
       - 'CMakeLists.txt'
       - 'cmake/**'
+      - 'examples/**'
       - 'ggml/**'
+      - 'include/**'
+      - 'models/**'
       - 'rebuild_airc_whisper.sh'
+      - 'samples/jfk.wav'
       - 'scripts/fetch_airc_model.sh'
       - 'src/**'
   workflow_dispatch:
@@ -34,7 +42,7 @@ permissions:
 jobs:
   build-macos-app:
     name: Build macOS app bundle
-    runs-on: macos-latest
+    runs-on: macos-15
 
     steps:
       - name: Check out repository
