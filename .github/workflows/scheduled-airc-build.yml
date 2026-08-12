@@ -89,14 +89,14 @@ jobs:
           test -s "$verification_dir/jfk.json"
 
       - name: Upload app bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: airc-whisper-app
           path: AiRC Whisper.app
           if-no-files-found: error
 
       - name: Upload distributable zip
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: airc-whisper-macos-arm64-zip
           path: AiRC-Whisper-macOS-arm64.zip
